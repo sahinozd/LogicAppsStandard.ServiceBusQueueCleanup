@@ -1,5 +1,7 @@
 # Service Bus queue cleanup
 
+[![Ko-fi](https://img.shields.io/badge/Support%20me%20on-Ko--fi-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/sahinozd)
+
 Companion code for the blog post *Cleaning up Service Bus queues centrally: active, dead-letter, session and deferred messages*.
 
 A Logic Apps Standard workflow sends a cleanup instruction to an Azure Function. The Function peeks each queue and settles whatever is in it, including the messages that regular tooling can't reach: deferred messages, deferred session messages and session messages.
@@ -79,3 +81,7 @@ This repo is a trimmed copy of the maintenance function in my integration platfo
 
 - `DataContext.CompleteSessionMessagesAsync` receives session messages in batches until the session is empty. The original used `ReceiveMessagesAsync(CancellationToken)`, an `IAsyncEnumerable` that never ends. It kept polling an empty session until the session lock expired and threw `SessionLockLost`.
 - The *client initialized* log line shows the namespace instead of the client's type name.
+
+## ☕ Support
+
+If you find this project useful, consider [buying me a coffee](https://ko-fi.com/sahinozd). It helps keep the project maintained.
